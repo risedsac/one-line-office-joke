@@ -1,0 +1,12 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import assert from "node:assert";
+const out = mkdtempSync(join(tmpdir(), "mf-"));
+execFileSync(process.execPath, ["main.ts"], { env: { ...process.env, MAKEFUN_OUTPUT_DIR: out } });
+const text = readFileSync(join(out, "entry.txt"), "utf8");
+assert.equal(text, "Our standup is so efficient that yesterday's blockers now have their own recurring meeting.chr(10)".replace("chr(10)", "\n"));
+assert.ok(!text.trim().includes("\n"), "single line");
+assert.ok(text.trim().length <= 200, "within 200 chars");
+console.log("ok", text.trim().length, "chars");

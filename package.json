@@ -1,0 +1,11 @@
+{
+  "name": "one-line-office-joke",
+  "version": "1.0.0",
+  "description": "Our standup is so efficient that yesterday's blockers now have their own recurring meeting.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
