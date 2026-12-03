@@ -1,13 +1,9 @@
-# one-line-office-joke
+# One-Line Office Joke Laugh-Off
 
-Entry for https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1 (deadline 2026-12-04 02:40 UTC).
+[![make.fun](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+[![rank](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/risedsac/one-line-office-joke/rank.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+[![reward](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/risedsac/one-line-office-joke/reward.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
 
-Rules summary from public page: Single office-life joke, one line, at most 200 characters.
+Entry for [One-Line Office Joke Laugh-Off](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1) on make.fun.
 
-Entry line (91 characters):
-
-> Our standup is so efficient that yesterday's blockers now have their own recurring meeting.
-
-`main.ts` writes the line to `/output/entry.txt` (override with `MAKEFUN_OUTPUT_DIR`). Note: the public page does not specify exact file IO; `entry.txt` follows the pattern used for earlier one-line entries and should be confirmed at submission.
-
-Test: `node test.mjs`
+Run with Node 22: `node main.ts` writes the one-line entry to `/output/entry.txt` (override the directory with `MAKEFUN_OUTPUT_DIR`).
