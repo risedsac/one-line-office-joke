@@ -1,15 +1,23 @@
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import assert from "node:assert/strict";
 
-const out = mkdtempSync(join(tmpdir(), "makefun-"));
-execFileSync(process.execPath, ["main.ts"], { env: { ...process.env, MAKEFUN_OUTPUT_DIR: out } });
-const written = readFileSync(join(out, "entry.txt"), "utf8");
-const expected = readFileSync("entry.txt", "utf8");
-assert.equal(written, expected);
-const line = written.trim();
-assert.ok(line.length >= 1 && line.length <= 200, `length ${line.length}`);
-assert.ok(!line.includes("\n"), "single line");
-console.log(`ok: ${line.length} chars: ${line}`);
+const outputDir = mkdtempSync(join(tmpdir(), "one-line-office-joke-"));
+
+execFileSync(process.execPath, ["main.ts"], {
+  cwd: new URL(".", import.meta.url),
+  env: { ...process.env, MAKEFUN_OUTPUT_DIR: outputDir },
+  stdio: "inherit",
+});
+
+const output = readFileSync(join(outputDir, "entry.txt"), "utf8");
+const expected = readFileSync(new URL("./entry.txt", import.meta.url), "utf8");
+const line = output.trimEnd();
+
+assert.equal(output, expected);
+assert.equal(line.includes("\n"), false);
+assert.ok(line.length > 0 && line.length <= 200);
+
+console.log(`ok: ${line.length} chars`);
